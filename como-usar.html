@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Como usar a Pauta do Tom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: guia curto para a agência entender e usar a pauta desde o primeiro dia
+   IDEA o manual de boas-vindas de uma redação: o que chega, quando chega, como ler, como usar
+   PICTURE o dia da pauta em linha: 10h edição da manhã, 15h edição da tarde, e um cartão de passagem anotado
+   COLOUR azul da marca #2342A0 dominante, fundo #F7FBFE, cartões brancos, dourado #C9A84C só como selo
+   TYPE Inter
+   LAYOUT faixa azul com o que é; linha do dia; blocos da pauta; cartão anotado; passo a passo; regras */
+:root{color-scheme:light;--bg:#F7FBFE;--card:#fff;--ink:#0f1b3d;--mute:#56607d;--line:#dde5f2;--blue:#2342A0;--tint:#e9eefb;--gold:#C9A84C;--goldbg:#f6eed7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(4vw,16px)}
+header{background:var(--blue);color:#fff;padding-block:clamp(30px,5vw,56px)}
+header small{font-size:15px;color:#dfe6ff;font-weight:600}
+h1{font-size:clamp(36px,5.4vw,52px);line-height:1.04;letter-spacing:-.02em;margin:6px 0 12px;font-weight:800}
+header p{margin:0;max-width:60ch;color:#eef1ff;font-size:18px}
+header .link{display:inline-block;margin-top:18px;background:#fff;color:var(--blue);font-weight:700;text-decoration:none;border-radius:12px;padding:12px 18px}
+section{margin-top:44px}
+h2{font-size:28px;line-height:1.15;letter-spacing:-.01em;margin:0 0 6px;font-weight:800}
+.nota{color:var(--mute);margin:0 0 18px}
+.dia{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.hora{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.hora b{display:block;font-size:44px;line-height:1;font-weight:800;color:var(--blue)}
+.hora h3{margin:8px 0 4px;font-size:20px}
+.hora p{margin:0;color:var(--mute)}
+.blocos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.bloco{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.bloco h3{margin:0 0 6px;font-size:19px}
+.bloco p{margin:0;color:var(--mute);font-size:16px}
+.bloco.forte{background:var(--blue);border-color:var(--blue);color:#fff}
+.bloco.forte p{color:#e6ebff}
+.anot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 0 var(--line)}
+.card h3{font-size:22px;margin:0}.card h3 span{font-weight:500}.card h3 i{font-style:normal;color:var(--mute);font-weight:500;font-size:17px}
+.chip{font-size:13px;font-weight:700;color:var(--blue);background:var(--tint);border-radius:999px;padding:3px 10px}
+.chip.ouro{background:var(--goldbg);color:#6b5414}
+.linha1{display:flex;gap:6px;flex-wrap:wrap}
+.meta{margin:0;color:var(--mute);font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.nums span{display:block;font-size:13px;color:var(--mute)}
+.nums b{font-size:19px;white-space:nowrap}.nums .g b{font-size:24px;font-weight:800;color:var(--blue)}
+.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1d1606;font-size:13px;font-weight:800;margin-right:6px;vertical-align:1px}
+.cp{font:inherit;font-size:15px;font-weight:600;color:var(--blue);background:var(--card);border:1px solid var(--blue);border-radius:10px;padding:8px 14px;align-self:flex-start}
+dl{margin:0;display:grid;gap:12px}
+dt{font-weight:700}
+dd{margin:2px 0 0;color:var(--mute)}
+ol.passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ol.passos li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 60px;position:relative}
+ol.passos li::before{counter-increment:p;content:counter(p);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center}
+.linhas{display:flex;flex-wrap:wrap;gap:8px}
+.linhas span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
+.regras{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.regras ul{margin:0;padding-left:20px;display:grid;gap:8px}
+footer{color:var(--mute);font-size:15px;padding-block:36px 48px}
+footer a,main a{color:var(--blue);font-weight:600}
+@media(max-width:760px){.anot{grid-template-columns:minmax(0,1fr)}}
+@media print{body{font-size:14px}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}section{break-inside:avoid}.bloco.forte,.n,ol.passos li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<small>AirPoint para Konecz</small>
+<h1>Como usar a Pauta do Tom</h1>
+<p>Todo dia a AirPoint separa passagens com milhas, promoções e notícias para servir de referência nos vídeos do @tomdospontos. Tudo fica num link só, que se atualiza sozinho.</p>
+<a class="link" href="https://airpoint-ai.github.io/pauta-tom/">Abrir a pauta de hoje</a>
+</div></header>
+<main class="wrap">
+
+<section>
+<h2>Quando chega</h2>
+<p class="nota">Duas edições por dia, todos os dias, sempre no mesmo link. Vale salvar nos favoritos.</p>
+<div class="dia">
+<div class="hora"><b>10h</b><h3>Edição da manhã</h3><p>Tudo o que apareceu desde a edição da tarde anterior. É a principal para planejar os vídeos do dia.</p></div>
+<div class="hora"><b>15h</b><h3>Edição da tarde</h3><p>Só o que entrou depois das 10h, sem repetir nada da manhã. A edição da manhã continua no fim da página.</p></div>
+</div>
+</section>
+
+<section>
+<h2>O que tem na pauta</h2>
+<p class="nota">A página é dividida em quatro partes, nesta ordem.</p>
+<div class="blocos">
+<div class="bloco forte"><h3>Ideias de vídeo</h3><p>Até quatro sugestões do dia: passagens dos destinos combinados, a promoção que acaba primeiro e a notícia mais relevante.</p></div>
+<div class="bloco"><h3>Passagens com milhas</h3><p>Voos que o radar da AirPoint encontrou com preço em milhas abaixo do normal. Dá para filtrar por destino.</p></div>
+<div class="bloco"><h3>Promoções</h3><p>Bônus de transferência, acúmulo e ofertas dos programas de pontos. As que acabam hoje aparecem primeiro, com o link das regras.</p></div>
+<div class="bloco"><h3>Notícias</h3><p>O que saiu nos principais portais de milhas e viagem, com um resumo e o link da matéria.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Como ler um cartão de passagem</h2>
+<p class="nota">Exemplo com dados reais da edição de 04/12. Os números indicam o que cada parte quer dizer.</p>
+<div class="anot">
+<article class="card">
+<div class="linha1"><span class="chip"><span class="n">1</span>Bom para a época</span><span class="chip ouro">Destino da lista</span></div>
+<h3><span>São Paulo</span> <i>para</i> Paris</h3>
+<p class="meta">Executiva. Avianca LifeMiles.</p>
+<div class="nums">
+<div class="g"><span><span class="n">2</span>Com milhas</span><b>72.500</b></div>
+<div><span><span class="n">3</span>Equivale a</span><b>R$ 5.940</b></div>
+<div><span><span class="n">4</span>Em dinheiro</span><b>R$ 12.838</b></div>
+<div class="g"><span><span class="n">5</span>de economia</span><b>54%</b></div>
+</div>
+<p class="meta">24 de dezembro de 2026 (2 escalas)</p>
+<span class="cp"><span class="n">6</span>Copiar pauta</span>
+</article>
+<dl>
+<div><dt><span class="n">1</span>Selo do achado</dt><dd><b>Preço raro</b>: apareceu em poucos dos dias que acompanhamos. <b>Bom para a época</b>: está bom para aquele período do ano. <b>Bom o ano todo</b>: costuma ficar nesse patamar. <b>Destino da lista</b>: é um dos destinos que combinamos para os vídeos.</dd></div>
+<div><dt><span class="n">2</span>Com milhas</dt><dd>Quantas milhas a passagem custa, e em qual programa.</dd></div>
+<div><dt><span class="n">3</span>Equivale a</dt><dd>Quanto essas milhas representam em reais, já com as taxas quando houver.</dd></div>
+<div><dt><span class="n">4</span>Em dinheiro</dt><dd>Quanto o mesmo voo custa pago em reais.</dd></div>
+<div><dt><span class="n">5</span>Economia</dt><dd>A diferença entre os dois. É o número que mais chama atenção no vídeo.</dd></div>
+<div><dt><span class="n">6</span>Copiar pauta</dt><dd>Copia um texto pronto com rota, valores, data e o motivo do achado, para colar no roteiro.</dd></div>
+</dl>
+</div>
+</section>
+
+<section>
+<h2>Como usar no dia a dia</h2>
+<ol class="passos">
+<li><strong>Abra a pauta depois das 10h</strong> e comece pelas Ideias de vídeo.</li>
+<li><strong>Escolha os temas dos 3 vídeos do dia.</strong> Misture as linhas: uma passagem, uma promoção ou notícia, e uma dica.</li>
+<li><strong>Clique em Copiar pauta</strong> e cole no roteiro. Os números já vêm escritos.</li>
+<li><strong>Confira no site do programa antes de gravar.</strong> Preço de passagem e prazo de promoção mudam no mesmo dia. Se não achar mais, escolha outro item.</li>
+<li><strong>Às 15h, veja a edição da tarde</strong> para pegar o que entrou depois da manhã.</li>
+</ol>
+</section>
+
+<section>
+<h2>Linhas de vídeo combinadas</h2>
+<p class="nota">A pauta traz material para todas elas. As passagens dos destinos abaixo aparecem primeiro.</p>
+<div class="linhas">
+<span>Passagens com milhas</span><span>Promoções e alertas</span><span>Notícias de milhas e viagem</span><span>Acúmulo de pontos nas compras do dia a dia</span>
+<span>Paris</span><span>Madri</span><span>Roma</span><span>Orlando</span><span>Miami</span><span>Nova York</span><span>Buenos Aires</span><span>Santiago</span>
+</div>
+</section>
+
+<section>
+<h2>Como falar nos vídeos</h2>
+<div class="regras"><ul>
+<li><strong>O Tom é o copiloto de viagens da AirPoint.</strong> Nunca consultor, assistente ou bot.</li>
+<li><strong>Nada de compra e venda de milhas.</strong> Fale do resgate e de quanto ele equivale em reais.</li>
+<li><strong>Viajar não é caro.</strong> O foco é aproveitar melhor os pontos que a pessoa já tem.</li>
+<li><strong>A assinatura é sempre "Seus pontos decolam!"</strong>, com exclamação.</li>
+<li><strong>Preço do Passaporte pode aparecer</strong> nos vídeos.</li>
+</ul></div>
+</section>
+
+</main>
+<footer><div class="wrap">Dúvidas ou sugestões sobre a pauta: é só chamar a gente no grupo do WhatsApp. <a href="https://airpoint-ai.github.io/pauta-tom/">Abrir a pauta de hoje</a>. AirPoint. Seus pontos decolam!</div></footer>
+</body>
+</html>
